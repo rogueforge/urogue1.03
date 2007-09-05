@@ -1,6 +1,23 @@
 /*
- * Last Modified: Dec 29, 1990
- */
+    maze.c  -
+   
+    Last Modified: Dec 29, 1990
+
+    UltraRogue
+    Copyright (C) 1984, 1985, 1986, 1987, 1990 Herb Chong
+    All rights reserved.
+    
+    Based on "Advanced Rogue"
+    Copyright (C) 1983, 1984 Michael Morgan, Ken Dalka and AT&T
+    All rights reserved.
+
+    Based on "Super-Rogue"
+    Copyright (C) 1982, 1983 Robert D. Kindelberger
+    All rights reserved.
+
+    See the file LICENSE.TXT for full copyright and licensing information.
+*/
+
 #include "rogue.h"
 
 struct cell {

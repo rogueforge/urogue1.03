@@ -1,8 +1,13 @@
 /*
- * Last Modified: Dec 28, 1990
- */
-/*
- * This file contains functions for dealing with artifacts
+    artifact.c  -  This file contains functions for dealing with artifacts
+
+    Last Modified: Dec 28, 1990   
+
+    UltraRogue
+    Copyright (C) 1984, 1985, 1986, 1987, 1990 Herb Chong
+    All rights reserved.    
+
+    See the file LICENSE.TXT for full copyright and licensing information.
 */
 
 #include <ctype.h>

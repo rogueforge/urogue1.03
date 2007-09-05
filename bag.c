@@ -1,6 +1,14 @@
 /*
- * Last Modified: Dec 27, 1990
- */
+    bag.c  -  new bag functions
+
+    Last Modified: Dec 27, 1990   
+
+    UltraRogue
+    Copyright (C) 1984, 1985, 1986, 1987, 1990 Herb Chong
+    All rights reserved.    
+
+    See the file LICENSE.TXT for full copyright and licensing information.
+*/
 
 /*
  * new bag functions

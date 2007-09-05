@@ -1,6 +1,14 @@
 /*
- * Last Modified: Jan 7, 1991
- */
+    status.c  -  This file contains functions for complex status determination 
+
+    Last Modified: Jan 7, 1991
+
+    UltraRogue
+    Copyright (C) 1984, 1985, 1986, 1987, 1990, 1991 Herb Chong
+    All rights reserved.    
+
+    See the file LICENSE.TXT for full copyright and licensing information.
+*/
 
 /*
  * This file contains functions for complex status determination of monsters

@@ -1,12 +1,14 @@
 /*
- * Last Modified: Dec 29, 1990
- */
+    properti.c  -  This file contains all the bag related filters and action routines
 
-/*
- * properties.c
- *
- * This file contains all the bag related filters and action routines
- */
+    Last Modified: Dec 29, 1990   
+
+    UltraRogue
+    Copyright (C) 1984, 1985, 1986, 1987, 1990 Herb Chong
+    All rights reserved.    
+
+    See the file LICENSE.TXT for full copyright and licensing information.
+*/
 
 #include "rogue.h"
 

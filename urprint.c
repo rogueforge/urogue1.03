@@ -1,6 +1,15 @@
 /*
- * Last Modified: 11/03/86
- */
+    urprint.c  -
+
+    Last Modified: 11/03/86
+
+    UltraRogue
+    Copyright (C) 1986 Herb Chong
+    All rights reserved.    
+
+    See the file LICENSE.TXT for full copyright and licensing information.
+*/
+
 #include <stdio.h>
 #include "rogue.h"
 

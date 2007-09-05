@@ -1,6 +1,19 @@
 /*
- * Last Modified: 09/16/86
- */
+    getplay.c  -  Procedures for saving and retrieving a characters
+
+    Last Modified: 09/16/86
+
+    UltraRogue
+    Copyright (C) 1984, 1985, 1986 Herb Chong
+    All rights reserved.
+    
+    Based on "Advanced Rogue"
+    Copyright (C) 1983, 1984 Michael Morgan, Ken Dalka and AT&T
+    All rights reserved.
+
+    See the file LICENSE.TXT for full copyright and licensing information.*/
+*/
+
 /*
  * Procedures for saving and retrieving a characters
  * starting attributes, armour, and weapon.

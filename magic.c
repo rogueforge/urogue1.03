@@ -1,10 +1,14 @@
 /*
- * Last Modified: Jan 5, 1991
- */
+    magic.c  -  This file contains functions for casting magic spells
 
-/*
- * This file contains functions for casting magic spells
- */
+    Last Modified: Jan 5, 1991
+
+    UltraRogue
+    Copyright (C) 1984, 1985, 1986, 1987, 1990, 1991 Herb Chong
+    All rights reserved.    
+
+    See the file LICENSE.TXT for full copyright and licensing information.
+*/
 
 #include <ctype.h>
 #include "rogue.h"

@@ -1,11 +1,28 @@
 /*
- * Last Modified: Dec 29, 1990
- */
-#include "rogue.h"
+    rings.c  -  routines dealing specifically with rings
+   
+    Last Modified: Dec 29, 1990
 
-/*
- * routines dealing specifically with rings
- */
+    UltraRogue
+    Copyright (C) 1984, 1985, 1986, 1987, 1990 Herb Chong
+    All rights reserved.
+    
+    Based on "Advanced Rogue"
+    Copyright (C) 1983, 1984 Michael Morgan, Ken Dalka and AT&T
+    All rights reserved.
+
+    Based on "Super-Rogue"
+    Copyright (C) 1982, 1983 Robert D. Kindelberger
+    All rights reserved.
+
+    Based on "Rogue: Exploring the Dungeons of Doom"
+    Copyright (C) 1980, 1981 Michael Toy, Ken Arnold and Glenn Wichman
+    All rights reserved.
+    
+    See the file LICENSE.TXT for full copyright and licensing information.
+*/
+
+#include "rogue.h"
 
 ring_on()
 {
