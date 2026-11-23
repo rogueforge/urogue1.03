@@ -17,7 +17,7 @@ LEVTYPE	ltype;		/* designates type of level to create */
     register struct linked_list *item;
     register struct thing *tp;
     coord stairs;
-    struct linked_list *fpack, *nitem;
+    struct linked_list *fpack = NULL, *nitem;
     bool going_down = TRUE;
 
     /* Start player off right */
