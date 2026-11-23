@@ -176,6 +176,7 @@ int lvl;
     } top_ten[10];
     register struct sc_ent *scp;
     register int i;
+    bool unread;
     register struct sc_ent *sc2;
     register char *killer;
     register int fd;
@@ -262,6 +263,7 @@ int lvl;
     if (!waswizard)
 	hold_sc(fd_score);
     i = encread((char *) top_ten, sizeof top_ten, fd_score);
+    unread = i < 0;			/* a table not read is not written */
     for (scp = sc2 = top_ten; scp < &top_ten[10]; scp++)
 	if ((char *) (scp + 1) - (char *) top_ten <= i && scp->sc_score != 0
 	    && scp->sc_flags >= 0 && scp->sc_flags <= 3
@@ -275,7 +277,7 @@ int lvl;
     /*
      * Insert player in list if need be
      */
-    if (!waswizard)
+    if (!waswizard && !unread)
     {
 	struct	sc_ent	*sc3;
 	int uid = getuid();
@@ -335,7 +337,8 @@ int lvl;
 	    scp->sc_artifacts = picked_artifact;
 	}
     }
-    put_scores((char *) top_ten, sizeof top_ten, fd_score, !waswizard);
+    put_scores((char *) top_ten, sizeof top_ten, fd_score,
+	!waswizard && !unread);
     if (flags != SCOREIT) {
 	clear();
 	refresh();
@@ -344,6 +347,9 @@ int lvl;
     /*
      * Print the list
      */
+    if (unread)
+	printf("\nThe score file could not be read, and %s.\n",
+	    waswizard ? "is left as it is" : "this score is not in it");
     printf("\nTop Ten Adventurers:\nRank\tScore\tGold\t\tName\n");
     for (scp = top_ten; scp < &top_ten[10]; scp++) {
 
