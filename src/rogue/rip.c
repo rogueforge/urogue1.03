@@ -212,6 +212,36 @@ register short monst;
 }
 
 /*
+ * go_on:
+ *	Wait for the player under the tombstone or the quit, and show
+ *	the pack, if packend says how the game ended.  It is called
+ *	once the score is written, so that a signal at a prompt cannot
+ *	keep the score from being recorded.
+ */
+static
+go_on(packend, gold)
+char *packend;
+int gold;
+{
+    if (packend != NULL) {
+	noecho();
+	nl();
+	mvaddstr(LINES - 1, 0, retstr);
+	refresh();
+	fgets(prbuf, 2*LINELEN, stdin);
+	showpack(packend, gold);
+    }
+
+    /*
+     * Should we return the terminal's keypad mode to
+     * numeric mode?
+     */
+    if(keypadmode) {
+	keypadoff();
+    }
+}
+
+/*
  * score -- figure score and post it.
  */
 
@@ -247,7 +277,8 @@ int lvl;
 	"a total winner"
     };
     int	endit();
-    char *packend;
+    char *packend = NULL;
+    int gold = purse;
     extern int fd_score;
     struct passwd *pp, *getpwuid();
 
@@ -276,20 +307,7 @@ int lvl;
 	    packend = "when you quit";
 	else
 	    packend = "at your untimely demise";
-	noecho();
-	nl();
-	mvaddstr(LINES - 1, 0, retstr);
-	refresh();
-	fgets(prbuf, 2*LINELEN, stdin);
-	showpack(packend);
-    }
-
-    /*
-     * Should we return the terminal's keypad mode to
-     * numeric mode?
-     */
-    if(keypadmode) {
-	keypadoff();
+	purse += pack_worth();		/* the pack is sold for the score */
     }
 
     /*
@@ -297,7 +315,10 @@ int lvl;
      */
 
     if (fd_score < 0)
+    {
+	go_on(packend, gold);
 	return;
+    }
 
     for (scp = top_ten; scp < &top_ten[10]; scp++)
     {
@@ -313,14 +334,6 @@ int lvl;
 	scp->sc_uid = RN;
     }
 
-    signal(SIGINT, SIG_DFL);
-    if (flags != SCOREIT)
-    {
-	mvaddstr(LINES - 1, 0, retstr);
-	refresh();
-	fflush(stdout);
-	fgets(prbuf, 2*LINELEN, stdin);
-    }
     if (!waswizard)
 	locked = hold_sc(fd_score);	/* closing the file lets it go */
     i = encread((char *) top_ten, sizeof top_ten, fd_score);
@@ -405,6 +418,15 @@ int lvl;
     }
     put_scores((char *) top_ten, sizeof top_ten, fd_score,
 	!waswizard && !unread);
+    go_on(packend, gold);		/* the table is written: wait now */
+    signal(SIGINT, SIG_DFL);
+    if (flags != SCOREIT)
+    {
+	mvaddstr(LINES - 1, 0, retstr);
+	refresh();
+	fflush(stdout);
+	fgets(prbuf, 2*LINELEN, stdin);
+    }
     if (flags != SCOREIT) {
 	clear();
 	refresh();
@@ -674,11 +696,12 @@ register short monst;
  * showpack:
  *	Display the contents of the hero's pack
  */
-showpack(howso)
+showpack(howso, oldpurse)
 char *howso;
+int oldpurse;
 {
 	reg char *iname;
-	reg int cnt, worth, ch, oldpurse;
+	reg int cnt, worth, ch, total;
 	reg struct linked_list *item;
 	reg struct object *obj;
 	struct linked_list *bag = NULL;
@@ -687,13 +710,12 @@ char *howso;
 	clear();
 	mvprintw(0, 0, "Contents of your pack %s:\n",howso);
 	ch = 0;
-	oldpurse = purse;
-	purse = 0;
+	total = 0;
 	for (item = pack; item != NULL; item = next(item)) {
 		obj = OBJPTR(item);
 		worth = get_worth(obj);
 		whatis(item);
-		purse += worth;
+		total += worth;
 		if (obj->o_type == ARTIFACT && obj->o_which == TR_PURSE)
 			bag = obj->art_stats.t_art;
 		iname = inv_name(obj, UPPERCASE);
@@ -720,7 +742,7 @@ char *howso;
 			obj = OBJPTR(item);
 			worth = get_worth(obj);
 			whatis(item);
-			purse += worth;
+			total += worth;
 			mvprintw(cnt, 0, "%d) %s\n", ch, inv_name(obj, UPPERCASE));
 			ch += 1;
 			if (++cnt > LINES - 5 && next(item) != NULL) {
@@ -733,9 +755,32 @@ char *howso;
 		}
 	}
 	mvprintw(cnt + 1,0,"Carrying %d gold pieces", oldpurse);
-	mvprintw(cnt + 2,0,"Carrying objects worth %d gold pieces", purse);
-	purse += oldpurse;
+	mvprintw(cnt + 2,0,"Carrying objects worth %d gold pieces", total);
 	refresh();
+}
+
+/*
+ * pack_worth:
+ *	What the hero's pack, and the Magic Purse of Yendor in it, are
+ *	worth, as showpack() counts it
+ */
+pack_worth()
+{
+	reg int total;
+	reg struct linked_list *item;
+	reg struct object *obj;
+	struct linked_list *bag = NULL;
+
+	total = 0;
+	for (item = pack; item != NULL; item = next(item)) {
+		obj = OBJPTR(item);
+		total += get_worth(obj);
+		if (obj->o_type == ARTIFACT && obj->o_which == TR_PURSE)
+			bag = obj->art_stats.t_art;
+	}
+	for (item = bag; item != NULL; item = next(item))
+		total += get_worth(OBJPTR(item));
+	return total;
 }
 
 void
