@@ -285,6 +285,7 @@ int lvl;
     int gold = purse;
     extern int fd_score;
     struct passwd *pp, *getpwuid();
+    sigset_t held, oheld;
 
 
     end_on_term();
@@ -338,6 +339,15 @@ int lvl;
 	scp->sc_uid = RN;
     }
 
+    /*
+     * Hold a hangup or a terminate back until the table is written:
+     * each would cut one of hold_sc()'s waits short, and a few of
+     * them would have it give up the score file as kept locked.
+     */
+    sigemptyset(&held);
+    sigaddset(&held, SIGHUP);
+    sigaddset(&held, SIGTERM);
+    sigprocmask(SIG_BLOCK, &held, &oheld);
     if (!waswizard)
 	locked = hold_sc(fd_score);	/* closing the file lets it go */
     i = encread((char *) top_ten, sizeof top_ten, fd_score);
@@ -422,6 +432,7 @@ int lvl;
     }
     put_scores((char *) top_ten, sizeof top_ten, fd_score,
 	!waswizard && !unread);
+    sigprocmask(SIG_SETMASK, &oheld, (sigset_t *) NULL);
     signal(SIGINT, byebye);		/* an interrupt may end it now */
     go_on(packend, gold);		/* the table is written: wait now */
     signal(SIGINT, SIG_DFL);
