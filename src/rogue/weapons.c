@@ -21,6 +21,7 @@ register struct thing *tp;
 {
     register struct object *obj;
     register struct linked_list *nitem;
+    register int hit;
     char name[4*LINELEN];
 
     /*
@@ -72,7 +73,10 @@ register struct thing *tp;
     * AHA! Here it has hit something. If it is a wall or a door,
     * or if it misses (combat) the monster, put it on the floor
     */
-    if (!hit_monster(obj->o_pos.y, obj->o_pos.x, obj, tp)) {
+    in_flight = item;		/* in case it kills the hero */
+    hit = hit_monster(obj->o_pos.y, obj->o_pos.x, obj, tp);
+    in_flight = NULL;
+    if (!hit) {
 	if (obj->o_type == WEAPON && obj->o_which == GRENADE) {
 	    static coord fpos;
 

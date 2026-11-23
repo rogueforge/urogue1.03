@@ -146,6 +146,8 @@ register short monst;
     idenpack();
     wrefresh(cw);
     refresh();
+    if (in_flight != NULL)	/* what killed him is still in the air */
+	discard(in_flight);
     score((long) pstats.s_exp, pstats.s_lvl, KILLED, monst);
     exit(0);
 }

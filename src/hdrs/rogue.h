@@ -1029,6 +1029,7 @@ extern struct thing player;		/* The rogue */
 extern struct thing *beast;		/* The last monster attacking */
 extern struct monster monsters[];	/* The initial monster states */
 extern struct linked_list *lvl_obj;	/* List of objects on this level */
+extern struct linked_list *in_flight;	/* A missile on its way, if any */
 extern struct linked_list *fam_ptr;	/* A ptr to the familiar */
 extern int fam_upgrade;
 extern struct linked_list *curr_mons;	/* The mons. currently moving */
