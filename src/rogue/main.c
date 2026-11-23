@@ -253,6 +253,10 @@ char **envp;
     (void) TtyInit();			/* Set up for the tty magic */
 #endif
     initscr();				/* Start up cursor package */
+    if (LINES > NUMLINES)		/* the top left of a bigger screen */
+	LINES = NUMLINES;
+    if (COLS > NUMCOLS)
+	COLS = NUMCOLS;
 #if defined(attron)
     typeahead(-1);	/* Turn off typeahead checking */
 #endif attron
