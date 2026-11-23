@@ -1215,8 +1215,8 @@ struct object *cur_weapon;
  			(player.t_ctype == C_THIEF || 
  			 player.t_ctype == C_NINJA ||
 			 player.t_ctype == C_ASSASIN)
-			&& (wield_ok(&player, cur_weapon, NOMESSAGE)) 
-			&& (wear_ok(&player, cur_armor, NOMESSAGE)) ) {
+			&& (cur_weapon == NULL || wield_ok(&player, cur_weapon, NOMESSAGE)) 
+			&& (cur_armor == NULL || wear_ok(&player, cur_armor, NOMESSAGE)) ) {
 		damage *= (pstats.s_lvl/4 + 1);
 		msg("You backstabbed the %s %d times!",
 		    monsters[def_er->t_index].m_name, (pstats.s_lvl/4)+1);
