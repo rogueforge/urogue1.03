@@ -89,8 +89,10 @@ gotfile:
      * write out encrpyted file (after a stat)
      */
     if (save_file(savefd) == FALSE) {
-	msg("Cannot create save file.");
 	unlink(file_name);
+	if (keypadmode)
+	    keypadon();
+	msg("Cannot create save file.");
 	return(FALSE);
     }
     else return(TRUE);
@@ -350,8 +352,9 @@ int outfd;
   srand (time ((long *) 0) + getpid () + getuid ());	/* Build a random seed */
   seed = (rand () & 0x7fff);
   
-  putword (seed, outfd);			/* Write the random seed */
-  putword (size, outfd);			/* Write the file length */
+  if (putword (seed, outfd) != sizeof (struct wb)	/* Write the random seed */
+      || putword (size, outfd) != sizeof (struct wb))	/* Write the file length */
+    return 0;
 
 # ifdef DEBUG
   fprintf (stderr, "Encwrite: size %ld, seed %ld.\n", size, seed);
@@ -372,7 +375,8 @@ int outfd;
     size -= cnt;
   }
 
-  putword (cksum, outfd);			/* Write out the checksum */
+  if (putword (cksum, outfd) != sizeof (struct wb))	/* Write out the checksum */
+    return 0;
 
 # ifdef DEBUG
   fprintf (stderr, "Checksum is %ld.\n", cksum);

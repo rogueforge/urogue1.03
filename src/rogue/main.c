@@ -388,6 +388,9 @@ setup()
 
     signal(SIGHUP, auto_save);
     signal(SIGINT, quit);
+#ifdef SIGXFSZ
+    signal(SIGXFSZ, SIG_IGN);
+#endif
 
 #if !defined(USGV5)
     if (!author()) {
