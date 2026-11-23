@@ -290,7 +290,6 @@ int lvl;
     end_on_term();
     if (!rg_result(amount, flags, monst))
 	mvaddstr(LINES - 2, 0, "Sorry, no record of this game could be written.");
-    signal(SIGINT, byebye);
     signal(SIGHUP, SIG_IGN);
 #if defined(BSD4) && !defined(NCURSES_VERSION)
     (void) TtySetOriginalChars();
@@ -320,6 +319,7 @@ int lvl;
 
     if (fd_score < 0)
     {
+	signal(SIGINT, byebye);
 	go_on(packend, gold);
 	return;
     }
@@ -422,6 +422,7 @@ int lvl;
     }
     put_scores((char *) top_ten, sizeof top_ten, fd_score,
 	!waswizard && !unread);
+    signal(SIGINT, byebye);		/* an interrupt may end it now */
     go_on(packend, gold);		/* the table is written: wait now */
     signal(SIGINT, SIG_DFL);
     if (flags != SCOREIT)
