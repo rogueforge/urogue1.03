@@ -72,7 +72,9 @@ gotfile:
 	wclear(hw);
 	wmove(hw, LINES-1, 0);
 	wrefresh(hw);
-	if ((savefd = creat(file_name, 0400)) == -1)
+	if (stat(file_name, &sbuf) >= 0 && (sbuf.st_mode & S_IFMT) == S_IFREG)
+	    unlink(file_name);
+	if ((savefd = open(file_name, O_WRONLY|O_CREAT|O_EXCL, 0400)) == -1)
 	    msg(strerror(errno));	/* fake perror() */
     } while (savefd == -1);
 
