@@ -157,7 +157,7 @@
  */
 #define	MAXAUTH		10		/* Let's be realistic! */
 #define	PASSWD		rpass.rp_pass
-#define	PASSWDSEED	rpass.rp_pkey
+#define	PASSWDSEED	pass_key()
 
 #define	HOLDTIME	  2
 #define	BEARTIME	  3
@@ -961,6 +961,8 @@ struct  real_pass {
     char rp_pass[20];
     char rp_pkey[2];
 } ;
+
+char *pass_key();
 
 struct linked_list 
     *find_mons(), *find_obj(), *get_item(), *new_item(), *creat_mons(),

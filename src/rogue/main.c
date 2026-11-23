@@ -513,6 +513,7 @@ makesure()
 
 	encread(rpass.rp_pkey, (int) sizeof(rpass.rp_pkey), fd);
 	encread(rpass.rp_pass, (int) sizeof(rpass.rp_pass), fd);
+	rpass.rp_pass[sizeof(rpass.rp_pass) - 1] = '\0';
 
 	close(fd);
 
