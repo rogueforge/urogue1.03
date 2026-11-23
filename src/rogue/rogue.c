@@ -71,6 +71,8 @@ int luck = 0;
 int resurrect = 0;
 int auth_or[MAXAUTH];
 char inv_type = INV_OVER;		/* Overwrite style of inventory */
+char def_text[10][2*LINELEN];		/* Pre-def'd chars, as a saved game holds them */
+char num_text[2*LINELEN];		/* and the numbers it starts with */
 int line_cnt;				/* Inventory stuff */
 int newpage;				/* Inventory stuff */
 int fam_type = 0;			/* The type of familiar */

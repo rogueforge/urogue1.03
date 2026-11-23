@@ -100,6 +100,7 @@ command()
 	    else if (count) 
 		ch = countch;
 	    else {
+		rg_safe();
 		ch = readchar();
 		if (mpos != 0 && !running)
 		    msg("");	/* Erase message if its there */
@@ -278,7 +279,7 @@ command()
 		when CTRL('W') :
 		    after = FALSE;
 		    if (!wizard) {
-			if (passwd()) {
+			if (rg_passwd()) {
 			   if(canwizard) {
 				    msg("Welcome, oh mighty wizard.");
 				    wizard = waswizard = TRUE;
@@ -938,6 +939,16 @@ shell()
     wclear(hw);
     wmove(hw, LINES-1, 0);
     wrefresh(hw);
+    /*
+     * A saved game being played back runs no shell and leaves the
+     * terminal alone: it only takes the keys that ended the one it ran
+     */
+    if (rg_playing()) {
+	wait_for('\n');
+	clearok(cw, TRUE);
+	touchwin(cw);
+	return;
+    }
 #if defined(BSD4) && !defined(NCURSES_VERSION)
     (void) TtySetOriginalChars();
 #endif
