@@ -70,8 +70,9 @@ int sig;
 /*
  * end_on_term:
  *	From here on, let a SIGTERM end the game's waits instead of the
- *	game.  It is called by everything that ends a game, before the
- *	first wait for the player.
+ *	game, and let a hangup go by: once the terminal is gone the
+ *	waits end on the end of the input.  It is called by everything
+ *	that ends a game, before the first wait for the player.
  */
 end_on_term()
 {
@@ -86,6 +87,7 @@ end_on_term()
     sa.sa_handler = end_term;		/* without SA_RESTART: reads end */
     sigemptyset(&sa.sa_mask);
     sigaction(SIGTERM, &sa, (struct sigaction *) NULL);
+    signal(SIGHUP, SIG_IGN);
 }
 
 int term_seen = FALSE;
@@ -106,11 +108,12 @@ register short monst;
 
     if (is_wearing(R_RESURRECT) || rnd(wizard ? 3 : 67) == 0) {
 	int die = TRUE;
+	char *why = "";
 
 	if (resurrect-- == 0) 
-	    msg("You've run out of lives.");
+	    why = "You've run out of lives.";
 	else if (!save_resurrect(ring_value(R_RESURRECT)))
-	    msg("Your attempt to return from the grave fails.");
+	    why = "Your attempt to return from the grave fails.";
 	else {
 	    register struct linked_list *item;
 	    register struct linked_list *next_item;
@@ -168,6 +171,14 @@ register short monst;
 	}
 	if (die) {
 	    end_on_term();
+	    if (mpos) {			/* as msg() would, but with rg_space() */
+		wmove(cw, 0, mpos);
+		waddstr(cw, morestr);
+		wrefresh(cw);
+		rg_space();
+		mpos = 0;
+	    }
+	    msg(why);
 	    wmove(cw, mpos, 0);
 	    waddstr(cw, morestr);
 	    wrefresh(cw);
