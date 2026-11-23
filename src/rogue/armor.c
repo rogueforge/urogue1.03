@@ -15,6 +15,7 @@
 wear()
 {
     register struct object *obj;
+    register struct linked_list *item;
 
     struct object *get_object();
 
@@ -34,6 +35,10 @@ wear()
 
     wear_ok(&player, obj, MESSAGE);
     waste_time();
+    for (item = pack; item != NULL && OBJPTR(item) != obj; item = next(item))
+	continue;
+    if (item == NULL)
+	return;
     addmsg(terse ? "W" : "You are now w");
     msg("earing %s.", armors[obj->o_which].a_name);
     cur_armor = obj;
