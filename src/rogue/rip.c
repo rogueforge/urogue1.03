@@ -71,8 +71,10 @@ int sig;
  * end_on_term:
  *	From here on, let a SIGTERM end the game's waits instead of the
  *	game, and let a hangup go by: once the terminal is gone the
- *	waits end on the end of the input.  It is called by everything
- *	that ends a game, before the first wait for the player.
+ *	waits end on the end of the input.  An interrupt or a quit
+ *	signal goes by too: the game is not asked to quit once it is
+ *	over.  It is called by everything that ends a game, before the
+ *	first wait for the player.
  */
 end_on_term()
 {
@@ -88,6 +90,8 @@ end_on_term()
     sigemptyset(&sa.sa_mask);
     sigaction(SIGTERM, &sa, (struct sigaction *) NULL);
     signal(SIGHUP, SIG_IGN);
+    signal(SIGINT, SIG_IGN);
+    signal(SIGQUIT, SIG_IGN);
 }
 
 int term_seen = FALSE;
